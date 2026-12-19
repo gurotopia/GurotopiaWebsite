@@ -39,7 +39,7 @@ sudo dnf install openssl-devel mariadb-connector-c-devel
 
 <Callout type="info">
   `base-devel` / `build-essential` / `development-tools` include GCC, G++, and Make. Gurotopia
-  needs **GCC 13 or newer** for `std::format`. See the [FAQ](/faq/build-errors) if the compiler
+  needs **GCC 13 or newer** for `std::format`. See the [FAQ](/faq/format-not-a-member-of-std) if the compiler
   rejects it.
 </Callout>
 
@@ -63,7 +63,7 @@ make -j$(nproc)
 </Callout>
 
 <Callout type="warn">
-  Got a build error? Visit the [FAQ](/faq/build-errors) section, it might have the solution you
+  Got a build error? Visit the [FAQ](/faq/format-not-a-member-of-std) section, it might have the solution you
   need!
 </Callout>
 

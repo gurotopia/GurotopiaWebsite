@@ -45,7 +45,7 @@ sudo port install gcc15 gmake openssl3 mariadb-11.4
 
 <Callout type="info">
   MacPorts GNU Make is installed as `gmake`. Gurotopia requires **GCC 13 or newer** — `gcc15`
-  satisfies that. See the [FAQ](/faq/build-errors) if `std::format` fails.
+  satisfies that. See the [FAQ](/faq/format-not-a-member-of-std) if `std::format` fails.
 </Callout>
 
 This installs:
@@ -89,7 +89,7 @@ gmake -j$(sysctl -n hw.ncpu) \
 </Callout>
 
 <Callout type="warn">
-  Got a build error? Visit the [FAQ](/faq/build-errors) section, it might have the solution you
+  Got a build error? Visit the [FAQ](/faq/format-not-a-member-of-std) section, it might have the solution you
   need!
 </Callout>
 

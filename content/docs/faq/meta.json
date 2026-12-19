@@ -1,5 +1,5 @@
 {
   "title": "FAQ",
   "icon": "CircleHelp",
-  "pages": ["build-errors"]
+  "pages": ["format-not-a-member-of-std", "openssl-header-missing", "ssl-certificate-errors"]
 }

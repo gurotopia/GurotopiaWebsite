@@ -1,0 +1,48 @@
+---
+title: SSL Certificate Errors
+description: Fix SSL handshake failures when the Growtopia client connects to your local Gurotopia server
+---
+
+## Error example
+
+Check the console window (stdout) of `Gurotopia/main.exe` — these logs are not saved to a file. On the current Gurotopia build, a failed TLS handshake looks like this:
+
+```text
+SSL handshake failed: error:0A000418:SSL routines::tlsv1 alert unknown ca (sni=www.growtopia1.com)
+SSL_shutdown() failed.
+```
+
+Older Gurotopia builds only print the short version:
+
+```text
+SSL handshake failed.
+SSL_shutdown() failed.
+```
+
+If the console shows `POST /growtopia/server_data.php` with `version=5.63&protocol=230&platform=0`, the TLS handshake succeeded and the problem is elsewhere.
+
+## Explanation
+
+Gurotopia's local HTTPS listener uses a self-signed local certificate at `Gurotopia/resources/ctx/server.crt` with a matching `server.key`. Windows and the Growtopia client do not trust it by default, so the TLS handshake fails and the client cannot reach your local server correctly.
+
+The old bundled certificate was a Sectigo-issued leaf certificate for `*.growtopiagame.com`. It was served without its intermediate chain, and its SANs were missing `www.growtopia2.com`, `growtopia2.com`, `localhost`, and `::1`. It has been replaced with a self-signed local certificate for `*.growtopiagame.com` (`CA:TRUE`) covering `*.growtopiagame.com`, `growtopiagame.com`, `www.growtopia1.com`, `growtopia1.com`, `www.growtopia2.com`, `growtopia2.com`, `localhost`, `127.0.0.1`, and `::1`. It is valid until **March 23, 2029**, with SHA-1 thumbprint `4A975082D9081BC3A48C4054636587725B1DF248`.
+
+## How to fix
+
+Run this command from the folder that contains `Gurotopia` to trust the certificate for your current Windows user:
+
+```powershell
+certutil -user -addstore Root Gurotopia\resources\ctx\server.crt
+```
+
+Then:
+
+1. Fully restart the Growtopia client. If you just replaced the certificate, restart Gurotopia too.
+2. Make sure `www.growtopia1.com` and `www.growtopia2.com` are mapped to `127.0.0.1` in your hosts file (`C:\Windows\System32\drivers\etc\hosts`).
+3. Check that `loginurl` in `Gurotopia/server_data.php` points to the matching hostname and port.
+
+If it still fails, watch the console again: repeated `SSL handshake failed...` lines without a `POST /growtopia/server_data.php` request containing `version=5.63&protocol=230&platform=0` mean the certificate is still not trusted. Verify the certificate thumbprint and expiry match the values above, re-import `server.crt`, and check the hosts and `server_data.php` settings again. Other Windows accounts or PCs must import the certificate again, and a regenerated or rotated certificate must be re-imported.
+
+<Callout type="info" title="Keep your logs and key private">
+  Never share or commit `server.key` — only the public `server.crt` should be distributed or imported. Console logs can contain `ltoken|...` lines with encoded login credentials and tokens, so redact token and password-related lines before sharing logs publicly.
+</Callout>

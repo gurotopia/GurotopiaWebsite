@@ -1,0 +1,243 @@
+@import "fumadocs-ui/style.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-allo: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-allo);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-tertiary: var(--tertiary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 16px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 26px;
+  --radius-2xl: 26px;
+  --radius-3xl: 26px;
+  --radius-4xl: 26px;
+
+  /* @note fumadocs theme variables */
+  --color-fd-background: var(--fd-background);
+  --color-fd-foreground: var(--fd-foreground);
+  --color-fd-muted: var(--fd-muted);
+  --color-fd-muted-foreground: var(--fd-muted-foreground);
+  --color-fd-popover: var(--fd-popover);
+  --color-fd-popover-foreground: var(--fd-popover-foreground);
+  --color-fd-card: var(--fd-card);
+  --color-fd-card-foreground: var(--fd-card-foreground);
+  --color-fd-border: var(--fd-border);
+  --color-fd-primary: var(--fd-primary);
+  --color-fd-primary-foreground: var(--fd-primary-foreground);
+  --color-fd-secondary: var(--fd-secondary);
+  --color-fd-secondary-foreground: var(--fd-secondary-foreground);
+  --color-fd-accent: var(--fd-accent);
+  --color-fd-accent-foreground: var(--fd-accent-foreground);
+  --color-fd-ring: var(--fd-ring);
+}
+
+:root {
+  --radius: 26px;
+  --background: #e6e6e6;
+  --foreground: #1a2e3f;
+  --card: #f3f3f3;
+  --card-foreground: #1a2e3f;
+  --popover: #ffffff;
+  --popover-foreground: #1a2e3f;
+  --primary: #0091fc;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecef;
+  --secondary-foreground: #1a2e3f;
+  --tertiary: #d9dee2;
+  --muted: #f3f3f3;
+  --muted-foreground: #6c757d;
+  --accent: #e9ecef;
+  --accent-foreground: #1a2e3f;
+  --destructive: #e40014;
+  --border: #9eabb5;
+  --input: #9eabb5;
+  --ring: #0091fc;
+  --chart-1: #0091fc;
+  --chart-2: #0b7100;
+  --chart-3: #ff8f39;
+  --chart-4: #2eb3ff;
+  --chart-5: #e40014;
+  --sidebar: #f9f9f9;
+  --sidebar-foreground: #1a2e3f;
+  --sidebar-primary: #0091fc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9ecef;
+  --sidebar-accent-foreground: #1a2e3f;
+  --sidebar-border: #9eabb5;
+  --sidebar-ring: #0091fc;
+
+  /* @note fumadocs light theme */
+  --fd-background: #e6e6e6;
+  --fd-foreground: #1a2e3f;
+  --fd-muted: #f3f3f3;
+  --fd-muted-foreground: #6c757d;
+  --fd-popover: #ffffff;
+  --fd-popover-foreground: #1a2e3f;
+  --fd-card: #f3f3f3;
+  --fd-card-foreground: #1a2e3f;
+  --fd-border: #9eabb5;
+  --fd-primary: #0091fc;
+  --fd-primary-foreground: #ffffff;
+  --fd-secondary: #e9ecef;
+  --fd-secondary-foreground: #1a2e3f;
+  --fd-accent: #e9ecef;
+  --fd-accent-foreground: #1a2e3f;
+  --fd-ring: #0091fc;
+}
+
+.dark {
+  --background: #222428;
+  --foreground: #eef1f4;
+  --card: #383a3f;
+  --card-foreground: #eef1f4;
+  --popover: #3e4146;
+  --popover-foreground: #eef1f4;
+  --primary: #0091fc;
+  --primary-foreground: #ffffff;
+  --secondary: #3f4349;
+  --secondary-foreground: #eef1f4;
+  --tertiary: #484d54;
+  --muted: #383a3f;
+  --muted-foreground: #9aa3ad;
+  --accent: #3f4349;
+  --accent-foreground: #eef1f4;
+  --destructive: #ff5a5f;
+  --border: #5a616a;
+  --input: #5a616a;
+  --ring: #0091fc;
+  --chart-1: #2eb3ff;
+  --chart-2: #4ade80;
+  --chart-3: #ff8f39;
+  --chart-4: #0091fc;
+  --chart-5: #ff5a5f;
+  --sidebar: #383a3f;
+  --sidebar-foreground: #eef1f4;
+  --sidebar-primary: #0091fc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3f4349;
+  --sidebar-accent-foreground: #eef1f4;
+  --sidebar-border: #5a616a;
+  --sidebar-ring: #0091fc;
+
+  /* @note fumadocs dark theme */
+  --fd-background: #222428;
+  --fd-foreground: #eef1f4;
+  --fd-muted: #383a3f;
+  --fd-muted-foreground: #9aa3ad;
+  --fd-popover: #3e4146;
+  --fd-popover-foreground: #eef1f4;
+  --fd-card: #383a3f;
+  --fd-card-foreground: #eef1f4;
+  --fd-border: #5a616a;
+  --fd-primary: #0091fc;
+  --fd-primary-foreground: #ffffff;
+  --fd-secondary: #3f4349;
+  --fd-secondary-foreground: #eef1f4;
+  --fd-accent: #3f4349;
+  --fd-accent-foreground: #eef1f4;
+  --fd-ring: #0091fc;
+}
+
+/* @note lisse takes over the corner shape once clip-path is applied; keep fallback radius only until then */
+[data-slot="smooth-corners"][data-state="ready"] {
+  border-radius: 0 !important;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-medium;
+  }
+}
+
+/* @note titles stay bold even where fumadocs prose styles set their own weight */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+
+/* @note keep anchored headings clear of the mobile topbar when navigating from the FAQ sidebar tree */
+h1[id],
+h2[id],
+h3[id],
+h4[id],
+h5[id],
+h6[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* @note overview page section divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-divider span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
